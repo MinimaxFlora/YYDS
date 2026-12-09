@@ -26,11 +26,10 @@
     "reverse_mapping": true
   },
   "outbounds": [
-    {"tag": "默认代理", "type": "selector", "outbounds": ["自动选择", "🇯🇵日本|vless|流媒体", "🇯🇵日本|anytls|流媒体", "🇯🇵日本|hysteria2|流媒体", "🇰🇷韩国|vless|流媒体", "🇰🇷韩国|anytls|流媒体", "🇰🇷韩国|hysteria2|流媒体", "直连"]},
-    {"tag": "自动选择", "type": "urltest", "outbounds": ["🇯🇵日本|vless|流媒体", "🇯🇵日本|anytls|流媒体", "🇯🇵日本|hysteria2|流媒体", "🇰🇷韩国|vless|流媒体", "🇰🇷韩国|anytls|流媒体", "🇰🇷韩国|hysteria2|流媒体"], "url": "https://clients1.google.com/generate_204", "interval": "30m", "tolerance": 100},
-    {"tag": "GLOBAL", "type": "selector", "outbounds": ["默认代理", "自动选择", "🇯🇵日本|vless|流媒体", "🇯🇵日本|anytls|流媒体", "🇯🇵日本|hysteria2|流媒体", "🇰🇷韩国|vless|流媒体", "🇰🇷韩国|anytls|流媒体", "🇰🇷韩国|hysteria2|流媒体", "直连"]},
+    {"tag": "默认代理", "type": "selector", "outbounds": ["自动选择", "🇯🇵日本|vless|流媒体", "🇯🇵日本|anytls|流媒体", "🇯🇵日本|anytls-reality|流媒体", "🇯🇵日本|hysteria2|流媒体", "🇯🇵日本|tuic|流媒体", "🇰🇷韩国|vless|流媒体", "🇰🇷韩国|anytls|流媒体", "🇰🇷韩国|anytls-reality|流媒体", "🇰🇷韩国|hysteria2|流媒体", "🇰🇷韩国|tuic|流媒体", "直连"]},
+    {"tag": "自动选择", "type": "urltest", "outbounds": ["🇯🇵日本|vless|流媒体", "🇯🇵日本|anytls|流媒体", "🇯🇵日本|anytls-reality|流媒体", "🇯🇵日本|hysteria2|流媒体", "🇯🇵日本|tuic|流媒体", "🇰🇷韩国|vless|流媒体", "🇰🇷韩国|anytls|流媒体", "🇰🇷韩国|anytls-reality|流媒体", "🇰🇷韩国|hysteria2|流媒体", "🇰🇷韩国|tuic|流媒体"], "url": "https://clients1.google.com/generate_204", "interval": "30m", "tolerance": 100},
+    {"tag": "GLOBAL", "type": "selector", "outbounds": ["默认代理", "自动选择", "🇯🇵日本|vless|流媒体", "🇯🇵日本|anytls|流媒体", "🇯🇵日本|anytls-reality|流媒体", "🇯🇵日本|hysteria2|流媒体", "🇯🇵日本|tuic|流媒体", "🇰🇷韩国|vless|流媒体", "🇰🇷韩国|anytls|流媒体", "🇰🇷韩国|anytls-reality|流媒体", "🇰🇷韩国|hysteria2|流媒体", "🇰🇷韩国|tuic|流媒体", "直连"]},
     {"tag": "直连", "type": "direct", "domain_resolver": "ali"},
-    {"tag": "桥接", "type": "bridge"},
     {
       "type": "vless",
       "tag": "🇯🇵日本|vless|流媒体",
@@ -74,6 +73,30 @@
       "domain_resolver": "ali"
     },
     {
+      "type": "anytls",
+      "tag": "🇯🇵日本|anytls-reality|流媒体",
+      "server": "你的服务器 IP 或 域名",
+      "server_port": 1443,
+      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "idle_session_check_interval": "30s",
+      "idle_session_timeout": "5m",
+      "min_idle_session": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "one-piece.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "对应 gFIEpNaRizK1jGXcJfuCFIHnvgVS-DdG3XSnPJGKZ3U 的公钥",
+          "short_id": "6ce0993f6735eaa0"
+        }
+      },
+      "domain_resolver": "ali"
+    },
+    {
       "type": "hysteria2",
       "tag": "🇯🇵日本|hysteria2|流媒体",
       "server": "你的域名",
@@ -88,6 +111,23 @@
           "h3"
         ],
         "insecure": false
+      },
+      "domain_resolver": "ali"
+    },
+    {
+      "type": "tuic",
+      "tag": "🇯🇵日本|tuic|流媒体",
+      "server": "你的域名",
+      "server_port": 7443,
+      "uuid": "e9ee8ee0-dc73-4106-bee1-ce0d07b27eda",
+      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "congestion_control": "bbr",
+      "tls": {
+        "enabled": true,
+        "server_name": "test.com",
+        "alpn": [
+          "h3"
+        ]
       },
       "domain_resolver": "ali"
     },
@@ -134,6 +174,30 @@
       "domain_resolver": "ali"
     },
     {
+      "type": "anytls",
+      "tag": "🇰🇷韩国|anytls-reality|流媒体",
+      "server": "你的服务器 IP 或 域名",
+      "server_port": 1443,
+      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "idle_session_check_interval": "30s",
+      "idle_session_timeout": "5m",
+      "min_idle_session": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "one-piece.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "对应 gFIEpNaRizK1jGXcJfuCFIHnvgVS-DdG3XSnPJGKZ3U 的公钥",
+          "short_id": "6ce0993f6735eaa0"
+        }
+      },
+      "domain_resolver": "ali"
+    },
+    {
       "type": "hysteria2",
       "tag": "🇰🇷韩国|hysteria2|流媒体",
       "server": "你的域名",
@@ -150,6 +214,23 @@
         "insecure": false
       },
       "domain_resolver": "ali"
+    },
+    {
+      "type": "tuic",
+      "tag": "🇰🇷韩国|tuic|流媒体",
+      "server": "你的域名",
+      "server_port": 7443,
+      "uuid": "e9ee8ee0-dc73-4106-bee1-ce0d07b27eda",
+      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "congestion_control": "bbr",
+      "tls": {
+        "enabled": true,
+        "server_name": "test.com",
+        "alpn": [
+          "h3"
+        ]
+      },
+      "domain_resolver": "ali"
     }
   ],
   "http_clients": [
@@ -157,7 +238,7 @@
   ],
   "route": {
     "rules": [
-      {"type": "logical", "mode": "and", "rules": [{"port": [53, 853], "invert": true}, {"clash_mode": "Global", "invert": true}, {"preferred_by": ["桥接"]}, {"type": "logical", "mode": "or", "rules": [{"ip_is_private": true}, {"rule_set": "geoip-cn"}]}], "outbound": "桥接"},
+      {"type": "logical", "mode": "and", "rules": [{"port": [53, 853], "invert": true}, {"clash_mode": "Global", "invert": true}, {"type": "logical", "mode": "or", "rules": [{"ip_is_private": true}, {"rule_set": "geoip-cn"}]}], "action": "bypass"},
       {"type": "logical", "mode": "or", "rules": [{"domain_suffix": "push.apple.com"}], "invert": true, "action": "sniff", "sniffer": ["http", "tls", "stun", "quic", "dns"], "timeout": "100ms"},
       {"type": "logical", "mode": "or", "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
       {"ip_is_private": true, "outbound": "直连"},
@@ -189,13 +270,7 @@
         "fdfe:dcba:9876::1/126"
       ],
       "auto_route": true,
-      "platform": {
-        "http_proxy": {
-          "enabled": true,
-          "server": "127.0.0.1",
-          "server_port": 7890
-        }
-      }
+      "auto_redirect": true
     },
     {
       "tag": "mixed-in",
@@ -212,14 +287,23 @@
       "secret": "passwd",
       "dashboard": {
         "enabled": true,
-        "path": "dashboard"
+        "path": "/etc/sing-box/dashboard",
+        "download_url": "https://gh-proxy.com/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip"
       }
     }
   ],
   "experimental": {
     "cache_file": {
       "enabled": true,
+      "path": "/etc/sing-box/cache.db",
       "store_dns": true
+    },
+    "clash_api": {
+      "external_controller": "0.0.0.0:9095",
+      "external_ui": "/etc/sing-box/ui",
+      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "secret": "passwd",
+      "default_mode": "Rule"
     }
   },
   "certificate": {
