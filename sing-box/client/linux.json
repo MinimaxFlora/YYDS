@@ -159,7 +159,7 @@
       "tag": "🇯🇵日本|anytls-reality|流媒体",
       "server": "你的服务器 IP 或 域名",
       "server_port": 1443,
-      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "password": "使用 openssl rand -base64 16 生成",
       "idle_session_check_interval": "30s",
       "idle_session_timeout": "5m",
       "min_idle_session": 0,
@@ -172,8 +172,8 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "对应 gFIEpNaRizK1jGXcJfuCFIHnvgVS-DdG3XSnPJGKZ3U 的公钥",
-          "short_id": "6ce0993f6735eaa0"
+          "public_key": "使用 sing-box generate reality-keypair 生成公钥私钥",
+          "short_id": "使用 openssl rand -hex 4 生成"
         }
       },
       "domain_resolver": "ali"
@@ -201,8 +201,8 @@
       "tag": "🇯🇵日本|tuic|流媒体",
       "server": "你的域名",
       "server_port": 7443,
-      "uuid": "e9ee8ee0-dc73-4106-bee1-ce0d07b27eda",
-      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "uuid": "使用 sing-box generate uuid 生成",
+      "password": "使用 openssl rand -base64 16 生成",
       "congestion_control": "bbr",
       "tls": {
         "enabled": true,
@@ -260,7 +260,7 @@
       "tag": "🇰🇷韩国|anytls-reality|流媒体",
       "server": "你的服务器 IP 或 域名",
       "server_port": 1443,
-      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "password": "使用 openssl rand -base64 16 生成",
       "idle_session_check_interval": "30s",
       "idle_session_timeout": "5m",
       "min_idle_session": 0,
@@ -273,8 +273,8 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "对应 gFIEpNaRizK1jGXcJfuCFIHnvgVS-DdG3XSnPJGKZ3U 的公钥",
-          "short_id": "6ce0993f6735eaa0"
+          "public_key": "使用 sing-box generate reality-keypair 生成公钥私钥",
+          "short_id": "使用 openssl rand -hex 4 生成"
         }
       },
       "domain_resolver": "ali"
@@ -302,8 +302,8 @@
       "tag": "🇰🇷韩国|tuic|流媒体",
       "server": "你的域名",
       "server_port": 7443,
-      "uuid": "e9ee8ee0-dc73-4106-bee1-ce0d07b27eda",
-      "password": "VhyQor7jFLuLRul4+Q0aXxqME8AMB1jBXXcroTo2JDw=",
+      "uuid": "使用 sing-box generate uuid 生成",
+      "password": "使用 openssl rand -base64 16 生成",
       "congestion_control": "bbr",
       "tls": {
         "enabled": true,
