@@ -78,3 +78,49 @@ na.b.g-tun.com
 +.media.dssott.com
 #Wifi Calling
 +.pub.3gppnetwork.org
+
+# Apple / Microsoft / Android 网络连通性检测
+captive.apple.com
+time.apple.com
+www.msftconnecttest.com
+ipv6.msftconnecttest.com
+www.msftncsi.com
+connectivitycheck.gstatic.com
+connectivitycheck.android.com
+# NTP / 时间同步
+time.cloudflare.com
+time.google.com
+time.windows.com
+time.nist.gov
+time.facebook.com
+time1.google.com
+time2.google.com
+time3.google.com
+time4.google.com
+time5.google.com
+time6.google.com
+time7.google.com
+resolver2.opendns.com
+# STUN / WebRTC / VoIP
+stun1.l.google.com
+stun2.l.google.com
+stun3.l.google.com
+stun4.l.google.com
+stun.cloudflare.com
+stun.zoom.us
+stun.nextcloud.com
+stun.syncthing.net
+# Steam / Epic / Riot 游戏服务
+api.steampowered.com
+steamcommunity.com
++.steamserver.net
+download.epicgames.com
+epicgames-download1.akamaized.net
+prod.telemetry.riotgames.com
+l3cdn.riotgames.com
+# Xbox 联机资源
+assets1.xboxlive.com
+assets2.xboxlive.com
+title.mgt.xboxlive.com
+# DNS / 网络诊断
+sum.golang.org
