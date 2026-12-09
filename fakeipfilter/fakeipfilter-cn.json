@@ -105,7 +105,9 @@
         "10086.cn",
         "10010.com",
         "10000.com",
-        "189.cn"
+        "189.cn",
+        "ntp6.tencent.com",
+        "ntp7.tencent.com"
       ]
     },
     {
