@@ -1,0 +1,135 @@
+{
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "certificate_providers": [
+    {
+      "type": "acme",
+      "tag": "cert",
+      "domain": [
+        "需要签名的域名"
+      ],
+      "data_directory": "/etc/sing-box/acme",
+      "email": "ACME 证书通知的联系邮箱",
+      "dns01_challenge": {
+        "provider": "cloudflare",
+        "api_token": "CloudFlare API Token"
+      }
+    }
+  ],
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns-direct",
+        "type": "udp",
+        "server": "1.1.1.1"
+      },
+      {
+        "tag": "dns-backup",
+        "type": "udp",
+        "server": "8.8.8.8"
+      }
+    ],
+    "final": "dns-direct",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-reality-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        {
+          "name": "zhao",
+          "uuid": "使用 sing-box generate uuid 生成",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "one-piece.com",
+        "reality": {
+          "enabled": true,
+          "private_key": "使用 sing-box generate reality-keypair 生成公钥私钥",
+          "short_id": [
+            "使用 openssl rand -hex 4 生成"
+          ],
+          "handshake": {
+            "server": "one-piece.com",
+            "server_port": 443
+          }
+        }
+      }
+    },
+    {
+      "type": "anytls",
+      "tag": "anytls-in",
+      "listen": "::",
+      "listen_port": 8443,
+      "users": [
+        {
+          "name": "用户名",
+          "password": "使用 openssl rand -base64 16 生成"
+        }
+      ],
+      "padding_scheme": [
+        "stop=8",
+        "0=30-30",
+        "1=100-400",
+        "2=400-500,c,500-1000,c,500-1000,c,500-1000,c,500-1000",
+        "3=9-9,500-1000",
+        "4=500-1000",
+        "5=500-1000",
+        "6=500-1000",
+        "7=500-1000"
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "你的域名",
+        "certificate_provider": "cert"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        {
+          "name": "你的域名",
+          "password": "使用 openssl rand -base64 16 生成"
+        }
+      ],
+      "ignore_client_bandwidth": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "你的域名",
+        "certificate_provider": "cert"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct",
+      "domain_resolver": "dns-direct"
+    }
+  ],
+  "route": {
+    "default_domain_resolver": "dns-direct",
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "ip_is_private": true,
+        "action": "reject"
+      }
+    ],
+    "final": "direct",
+    "auto_detect_interface": true
+  }
+}
