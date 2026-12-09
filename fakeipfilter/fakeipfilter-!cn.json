@@ -33,7 +33,39 @@
         "na.b.g-tun.com",
         "nflxvideo.net",
         "media.dssott.com",
-        "pub.3gppnetwork.org"
+        "pub.3gppnetwork.org",
+        "captive.apple.com",
+        "time.apple.com",
+        "time.cloudflare.com",
+        "time.google.com",
+        "time.windows.com",
+        "time.nist.gov",
+        "time.facebook.com",
+        "connectivitycheck.gstatic.com",
+        "connectivitycheck.android.com",
+        "www.msftconnecttest.com",
+        "ipv6.msftconnecttest.com",
+        "www.msftncsi.com",
+        "stun1.l.google.com",
+        "stun2.l.google.com",
+        "stun3.l.google.com",
+        "stun4.l.google.com",
+        "stun.cloudflare.com",
+        "stun.zoom.us",
+        "stun.nextcloud.com",
+        "stun.syncthing.net",
+        "api.steampowered.com",
+        "steamcommunity.com",
+        "steamserver.net",
+        "download.epicgames.com",
+        "epicgames-download1.akamaized.net",
+        "prod.telemetry.riotgames.com",
+        "l3cdn.riotgames.com",
+        "assets1.xboxlive.com",
+        "assets2.xboxlive.com",
+        "title.mgt.xboxlive.com",
+        "resolver2.opendns.com",
+        "sum.golang.org"
       ]
     },
     {
@@ -49,7 +81,8 @@
         ".steamcontent.com",
         ".nflxvideo.net",
         ".media.dssott.com",
-        ".pub.3gppnetwork.org"
+        ".pub.3gppnetwork.org",
+        ".steamserver.net"
       ]
     },
     {
@@ -86,7 +119,18 @@
         "^[^.]+\\.finalfantasyxiv\\.com$",
         "^[^.]+\\.ffxiv\\.com$",
         "^[^.]+\\.linksys\\.com$",
-        "^[^.]+\\.linksyssmartwifi\\.com$"
+        "^[^.]+\\.linksyssmartwifi\\.com$",
+        "^time\\\\.[^.]+\\\\.com$",
+        "^time\\\\.[^.]+\\\\.gov$",
+        "^time\\\\.[^.]+\\\\.apple\\\\.com$",
+        "^time[1-7]\\\\.google\\\\.com$",
+        "^ntp[1-7]?\\\\.[^.]+\\\\.com$",
+        "^(.+\\\\.)?stun\\\\.[^.]+\\\\.[^.]+$",
+        "^(.+\\\\.)?stun\\\\.[^.]+\\\\.[^.]+\\\\.[^.]+$",
+        "^(.+\\\\.)?stun\\\\.[^.]+\\\\.[^.]+\\\\.[^.]+\\\\.[^.]+$",
+        "^[^.]+\\\\.n\\\\.n\\\\.srv\\\\.nintendo\\\\.net$",
+        "^xbox\\\\.[^.]+\\\\.[^.]+\\\\.microsoft\\\\.com$",
+        "^[^.]+\\\\.[^.]+\\\\.xboxlive\\\\.com$"
       ]
     }
   ]
