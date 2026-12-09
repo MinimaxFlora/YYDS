@@ -1,0 +1,197 @@
+mixed-port: 7890
+skip-auth-prefixes:
+  - 127.0.0.0/8
+  - 192.168.0.0/16
+allow-lan: true
+bind-address: "*"
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+log-level: info
+keep-alive-idle: 600
+keep-alive-interval: 15
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+external-controller: 127.0.0.1:9090
+secret: "1234567890"
+external-ui: ui
+external-ui-name: zashboard
+external-ui-url: "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
+
+geox-url:
+  mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
+
+ntp:
+  enable: true
+  write-to-system: true
+
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  auto-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  route-exclude-address-set:
+    - cn_ip
+
+sniffer:
+  enable: true
+  override-destination: false
+  force-dns-mapping: false
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
+
+dns:
+  enable: true
+  cache-algorithm: arc
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-ttl: 1
+  fake-ip-range: 198.18.0.0/16
+  fake-ip-filter-mode: blacklist
+  default-nameserver:
+    - https://223.5.5.5/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  direct-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "rule-set:cn_domain,private_domain,fakeipfilter_cn":
+      - https://dns.alidns.com/dns-query#disable-qtype-65=true
+      - https://doh.pub/dns-query#disable-qtype-65=true
+    "rule-set:fakeipfilter_!cn":
+      - https://8.8.8.8/dns-query#默认代理&disable-qtype-65=true
+  nameserver:
+    - https://8.8.8.8/dns-query#默认代理&ecs=223.5.5.0/24
+  fallback:
+    - https://8.8.8.8/dns-query#默认代理
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+  fake-ip-filter:
+    - rule-set:fakeipfilter_cn
+    - rule-set:fakeipfilter_!cn
+    - rule-set:private_domain
+    - rule-set:cn_domain
+
+# 自建节点列表：替换为你的真实参数
+proxies:
+  - {name: 直连, type: direct, udp: true}
+  - name: "🇯🇵日本|vless|流媒体"
+    type: vless
+    server: "你的VPS_IP"
+    port: 443
+    uuid: "你的UUID"
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: "one-piece.com"
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: "你的PublicKey"
+      short-id: "你的ShortID"
+  - name: "🇯🇵日本|anytls|流媒体"
+    type: anytls
+    server: "你的VPS_IP"
+    port: 8443
+    password: "你的AnyTLS密码"
+    sni: "你的ACME域名"
+    alpn: ["h2", "http/1.1"]
+    udp: true
+  - name: "🇯🇵日本|hysteria2|流媒体"
+    type: hysteria2
+    server: "你的VPS_IP"
+    port: 443
+    password: "你的Hysteria2密码"
+    sni: "你的ACME域名"
+    alpn: ["h3"]
+    up: "100 Mbps"
+    down: "200 Mbps"
+  - name: "🇰🇷韩国|vless|流媒体"
+    type: vless
+    server: "你的VPS_IP"
+    port: 443
+    uuid: "你的UUID"
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: "one-piece.com"
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: "你的PublicKey"
+      short-id: "你的ShortID"
+  - name: "🇰🇷韩国|anytls|流媒体"
+    type: anytls
+    server: "你的VPS_IP"
+    port: 8443
+    password: "你的AnyTLS密码"
+    sni: "你的ACME域名"
+    alpn: ["h2", "http/1.1"]
+    udp: true
+  - name: "🇰🇷韩国|hysteria2|流媒体"
+    type: hysteria2
+    server: "你的VPS_IP"
+    port: 443
+    password: "你的Hysteria2密码"
+    sni: "你的ACME域名"
+    alpn: ["h3"]
+    up: "100 Mbps"
+    down: "200 Mbps"    
+
+proxy-groups:
+  - name: 默认代理
+    type: select
+    proxies: [🇯🇵日本|vless|流媒体, 🇯🇵日本|anytls|流媒体, 🇯🇵日本|hysteria2|流媒体, 🇰🇷韩国|vless|流媒体, 🇰🇷韩国|hysteria2|流媒体, 🇰🇷韩国|hysteria2|流媒体, 自动选择, 故障转移, 直连]
+  - name: 自动选择
+    type: url-test
+    proxies: [🇯🇵日本|vless|流媒体, 🇯🇵日本|anytls|流媒体, 🇯🇵日本|hysteria2|流媒体, 🇰🇷韩国|vless|流媒体, 🇰🇷韩国|hysteria2|流媒体, 🇰🇷韩国|hysteria2|流媒体]
+    tolerance: 50
+    interval: 300
+    lazy: true
+    url: "https://www.gstatic.com/generate_204"
+  - name: 故障转移
+    type: fallback
+    proxies: [🇯🇵日本|vless|流媒体, 🇯🇵日本|anytls|流媒体, 🇯🇵日本|hysteria2|流媒体, 🇰🇷韩国|vless|流媒体, 🇰🇷韩国|hysteria2|流媒体, 🇰🇷韩国|hysteria2|流媒体]
+    interval: 300
+    lazy: true
+    url: "https://www.gstatic.com/generate_204"
+  - name: GLOBAL
+    type: select
+    proxies: [默认代理, 🇯🇵日本|vless|流媒体, 🇯🇵日本|anytls|流媒体, 🇯🇵日本|hysteria2|流媒体, 🇰🇷韩国|vless|流媒体, 🇰🇷韩国|hysteria2|流媒体, 🇰🇷韩国|hysteria2|流媒体, 自动选择, 故障转移, 直连]
+
+rules:
+  - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
+  - RULE-SET,private_ip,直连,no-resolve
+  - RULE-SET,private_domain,直连
+  - RULE-SET,cn_domain,直连
+  - RULE-SET,cn!_domain,默认代理
+  - RULE-SET,cn_ip,直连
+  - MATCH,默认代理
+
+rule-providers:
+  fakeipfilter_cn: {type: http, interval: 86400, behavior: domain, format: text, url: "https://raw.githubusercontent.com/MinimaxFlora/YYDS/refs/heads/master/fakeipfilter/fakeipfilter-cn.list"}
+  fakeipfilter_!cn: {type: http, interval: 86400, behavior: domain, format: text, url: "https://raw.githubusercontent.com/MinimaxFlora/YYDS/refs/heads/master/fakeipfilter/fakeipfilter-!cn.list"}
+  private_domain: {type: http, interval: 86400, behavior: domain, format: mrs, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
+  cn_domain: {type: http, interval: 86400, behavior: domain, format: mrs, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs"}
+  cn!_domain: {type: http, interval: 86400, behavior: domain, format: mrs, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs"}
+  cn_ip: {type: http, interval: 86400, behavior: ipcidr, format: mrs, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs"}
+  private_ip: {type: http, interval: 86400, behavior: ipcidr, format: mrs, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs"}
